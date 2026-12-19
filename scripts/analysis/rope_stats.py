@@ -324,6 +324,8 @@ def md_table(header, rows):
 
 ARM_TITLE = {"primary": "primary arm (sweep RoPE)", "replication_r2": "replication (tuning-control R2)"}
 ARM_SOURCE = {"primary": "P", "replication_r2": "Q"}
+BINOMIAL_CAVEAT = ("Reported for completeness; it treats the baseline's accuracy on this sample as fixed and therefore "
+                   "understates variance, and McNemar is the pre-registered test that sets the claim.")
 
 
 def decision_text(split):
@@ -436,7 +438,8 @@ def readings_markdown(doc):
                 "The referee's one-sided binomial, reported beside the primary test and not part of any claim, rejects "
                 "after Holm on: "
                 + ", ".join(f"{binomial_count(data['splits'][s])} of 3 seeds at ops "
-                            f"{data['splits'][s]['decision']['ops']}" for s in OOD) + ".", ""]
+                            f"{data['splits'][s]['decision']['ops']}" for s in OOD) + ".",
+                BINOMIAL_CAVEAT, ""]
 
     out += ["## Controls", "", f"### A, negative: sinusoidal retrain minus paper sinusoidal, `test.json`", ""]
     out += md_table(["Seed", "Retrain %", "Paper %", "Retrain only", "Paper only", "Diff", "95% CI", "p", "Rejects",

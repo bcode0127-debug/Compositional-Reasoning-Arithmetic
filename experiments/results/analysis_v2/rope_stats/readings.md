@@ -140,6 +140,7 @@ The 3-seed mean rows are conditional on these three seeds.
 U in a "within" sentence is rounded up to two decimals, since it is an upper bound.
 
 The referee's one-sided binomial, reported beside the primary test and not part of any claim, rejects after Holm on: 1 of 3 seeds at ops 4, 0 of 3 seeds at ops 5, 0 of 3 seeds at ops 6, 0 of 3 seeds at ops 7.
+Reported for completeness; it treats the baseline's accuracy on this sample as fixed and therefore understates variance, and McNemar is the pre-registered test that sets the claim.
 
 ## Run 2: RoPE minus the constant answer, replication (tuning-control R2)
 
@@ -172,6 +173,7 @@ The 3-seed mean rows are conditional on these three seeds.
 U in a "within" sentence is rounded up to two decimals, since it is an upper bound.
 
 The referee's one-sided binomial, reported beside the primary test and not part of any claim, rejects after Holm on: 0 of 3 seeds at ops 4, 0 of 3 seeds at ops 5, 0 of 3 seeds at ops 6, 0 of 3 seeds at ops 7.
+Reported for completeness; it treats the baseline's accuracy on this sample as fixed and therefore understates variance, and McNemar is the pre-registered test that sets the claim.
 
 ## Controls
 
