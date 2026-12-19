@@ -331,7 +331,12 @@ BINOMIAL_CAVEAT = ("Reported for completeness; it treats the baseline's accuracy
 def decision_text(split):
     """The allowed sentences for one run-2 split, with the seed-averaged interval unless "above" is established."""
     d = split["decision"]
-    text = "; ".join(d["sentences"]) + "."
+    sentences = list(d["sentences"])
+    lo, hi = split["seed_averaged"]["bootstrap_ci95_pp"]
+    # The below-baseline rule is a dated deviation in DESIGN: whole interval below 0 and every seed below.
+    if hi < 0 and all(r["mcnemar_p_holm"] < ALPHA and r["a_correct"] < r["b_correct"] for r in split["seeds"].values()):
+        sentences.append(f"below the constant-answer baseline (95% CI {lo:.2f} to {hi:.2f} points)")
+    text = "; ".join(sentences) + "."
     if not d["established"]:
         text += (" Seed-averaged RoPE minus constant answer, 95% interval "
                  f"{ci(split['seed_averaged']['bootstrap_ci95_pp'])}.")

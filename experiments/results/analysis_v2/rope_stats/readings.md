@@ -24,7 +24,7 @@ The Source column names the files a row's vectors come from. Every derived numbe
 - Run 2, ops 4: above baseline on 0 of 3 seeds; within 1.70 points of the constant-answer baseline (95% upper bound). Seed-averaged RoPE minus constant answer, 95% interval [-0.03, +1.70]. (J: `run2.primary.splits.ood_ops4.json`)
 - Run 2, ops 5: above baseline on 0 of 3 seeds; within 0.44 points of the constant-answer baseline (95% upper bound). Seed-averaged RoPE minus constant answer, 95% interval [-1.20, +0.43]. (J: `run2.primary.splits.ood_ops5.json`)
 - Run 2, ops 6: above baseline on 0 of 3 seeds; within 0.07 points of the constant-answer baseline (95% upper bound). Seed-averaged RoPE minus constant answer, 95% interval [-1.47, +0.07]. (J: `run2.primary.splits.ood_ops6.json`)
-- Run 2, ops 7: above baseline on 0 of 3 seeds. Seed-averaged RoPE minus constant answer, 95% interval [-2.77, -0.87]. (J: `run2.primary.splits.ood_ops7.json`)
+- Run 2, ops 7: above baseline on 0 of 3 seeds; below the constant-answer baseline (95% CI -2.77 to -0.87 points). Seed-averaged RoPE minus constant answer, 95% interval [-2.77, -0.87]. (J: `run2.primary.splits.ood_ops7.json`)
 - Controls: all passed (J: `controls`).
 
 ## Run 1: LSTM minus RoPE, primary arm (sweep RoPE)
@@ -135,7 +135,7 @@ The 3-seed mean rows are conditional on these three seeds.
 - Decision, ops 4: above baseline on 0 of 3 seeds; within 1.70 points of the constant-answer baseline (95% upper bound). Seed-averaged RoPE minus constant answer, 95% interval [-0.03, +1.70].
 - Decision, ops 5: above baseline on 0 of 3 seeds; within 0.44 points of the constant-answer baseline (95% upper bound). Seed-averaged RoPE minus constant answer, 95% interval [-1.20, +0.43].
 - Decision, ops 6: above baseline on 0 of 3 seeds; within 0.07 points of the constant-answer baseline (95% upper bound). Seed-averaged RoPE minus constant answer, 95% interval [-1.47, +0.07].
-- Decision, ops 7: above baseline on 0 of 3 seeds. Seed-averaged RoPE minus constant answer, 95% interval [-2.77, -0.87].
+- Decision, ops 7: above baseline on 0 of 3 seeds; below the constant-answer baseline (95% CI -2.77 to -0.87 points). Seed-averaged RoPE minus constant answer, 95% interval [-2.77, -0.87].
 
 U in a "within" sentence is rounded up to two decimals, since it is an upper bound.
 
@@ -168,7 +168,7 @@ The 3-seed mean rows are conditional on these three seeds.
 - Same run-2 criteria on R2 (not a claim), ops 4: above baseline on 0 of 3 seeds; within 1.24 points of the constant-answer baseline (95% upper bound). Seed-averaged RoPE minus constant answer, 95% interval [-0.43, +1.23].
 - Same run-2 criteria on R2 (not a claim), ops 5: above baseline on 0 of 3 seeds. Seed-averaged RoPE minus constant answer, 95% interval [-1.53, +0.00].
 - Same run-2 criteria on R2 (not a claim), ops 6: above baseline on 0 of 3 seeds. Seed-averaged RoPE minus constant answer, 95% interval [-1.80, -0.27].
-- Same run-2 criteria on R2 (not a claim), ops 7: above baseline on 0 of 3 seeds. Seed-averaged RoPE minus constant answer, 95% interval [-2.67, -0.87].
+- Same run-2 criteria on R2 (not a claim), ops 7: above baseline on 0 of 3 seeds; below the constant-answer baseline (95% CI -2.67 to -0.87 points). Seed-averaged RoPE minus constant answer, 95% interval [-2.67, -0.87].
 
 U in a "within" sentence is rounded up to two decimals, since it is an upper bound.
 
