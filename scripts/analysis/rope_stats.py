@@ -323,7 +323,21 @@ def md_table(header, rows):
 
 
 ARM_TITLE = {"primary": "primary arm (sweep RoPE)", "replication_r2": "replication (tuning-control R2)"}
-ARM_SOURCE = {"primary": "R", "replication_r2": "Q"}
+ARM_SOURCE = {"primary": "P", "replication_r2": "Q"}
+
+
+def decision_text(split):
+    """The allowed sentences for one run-2 split, with the seed-averaged interval unless "above" is established."""
+    d = split["decision"]
+    text = "; ".join(d["sentences"]) + "."
+    if not d["established"]:
+        text += (" Seed-averaged RoPE minus constant answer, 95% interval "
+                 f"{ci(split['seed_averaged']['bootstrap_ci95_pp'])}.")
+    return text
+
+
+def binomial_count(split):
+    return sum(r["reject_binomial_above"] for r in split["seeds"].values())
 
 
 def readings_markdown(doc):
@@ -345,15 +359,16 @@ def readings_markdown(doc):
         ["S", f"`{ALL_SPLITS}`, `transformer_study1_seed{{k}}`"],
         ["T", f"`{RETRAIN}`"],
         ["B", f"`{BASELINE}`, `study1`"],
-        ["R{k}", f"`{per_example}/rope_seed{{k}}.json`"],
+        ["P{k}", f"`{per_example}/rope_seed{{k}}.json`"],
         ["Q{k}", f"`{per_example}/r2_seed{{k}}.json`"],
         ["J", f"`{results}`"]])
 
     out += ["## Claims (primary arm only)", "",
             f"- Run 1: {doc['run1']['primary']['decision']['sentence']} (J: `run1.primary.decision`)."]
     for s in OOD:
-        d = doc["run2"]["primary"]["splits"][s]["decision"]
-        out.append(f"- Run 2, ops {d['ops']}: {'; '.join(d['sentences'])} (J: `run2.primary.splits.{s}.decision`).")
+        split = doc["run2"]["primary"]["splits"][s]
+        out.append(f"- Run 2, ops {split['decision']['ops']}: {decision_text(split)} "
+                   f"(J: `run2.primary.splits.{s}`)")
     out += [f"- Controls: {'all passed' if controls['passed'] else 'FAILED'} (J: `controls`).", ""]
     if "replication_r2" not in doc["run1"]:
         out += ["R2 replication: not included, since no R2 per-example files exist.", ""]
@@ -415,9 +430,13 @@ def readings_markdown(doc):
         out += ["The 3-seed mean rows are conditional on these three seeds.", ""]
         label = "Decision" if arm == "primary" else "Same run-2 criteria on R2 (not a claim)"
         for s in OOD:
-            d = data["splits"][s]["decision"]
-            out.append(f"- {label}, ops {d['ops']}: {'; '.join(d['sentences'])}.")
-        out.append("")
+            split = data["splits"][s]
+            out.append(f"- {label}, ops {split['decision']['ops']}: {decision_text(split)}")
+        out += ["", "U in a \"within\" sentence is rounded up to two decimals, since it is an upper bound.", "",
+                "The referee's one-sided binomial, reported beside the primary test and not part of any claim, rejects "
+                "after Holm on: "
+                + ", ".join(f"{binomial_count(data['splits'][s])} of 3 seeds at ops "
+                            f"{data['splits'][s]['decision']['ops']}" for s in OOD) + ".", ""]
 
     out += ["## Controls", "", f"### A, negative: sinusoidal retrain minus paper sinusoidal, `test.json`", ""]
     out += md_table(["Seed", "Retrain %", "Paper %", "Retrain only", "Paper only", "Diff", "95% CI", "p", "Rejects",
