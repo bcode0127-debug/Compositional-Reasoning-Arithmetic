@@ -263,6 +263,27 @@ def test_run2_sentences(rs):
     assert rs.run2_decision(7, [False] * 3, [-2.5, -1.0])["sentences"] == ["above baseline on 0 of 3 seeds"]
 
 
+# The below-baseline rule (design, Deviations 2026-12-19): the sentence needs the whole seed-averaged interval
+# below 0, every seed Holm-significant, and every seed below the baseline.
+BELOW_SEED = {"mcnemar_p_holm": 0.001, "a_correct": 90, "b_correct": 100}
+
+
+@pytest.mark.parametrize("interval, last_seed, stated", [
+    ([-2.77, -0.87], {}, True),
+    ([-2.77, 0.0], {}, False),
+    ([-2.77, -0.87], {"mcnemar_p_holm": 0.2}, False),
+    ([-2.77, -0.87], {"a_correct": 110}, False),
+], ids=["a-all-conditions", "b-upper-end-zero", "c-one-seed-not-significant", "d-one-seed-above"])
+def test_below_baseline_rule(rs, interval, last_seed, stated):
+    split = {"decision": {"sentences": ["above baseline on 0 of 3 seeds"], "established": False},
+             "seed_averaged": {"bootstrap_ci95_pp": interval},
+             "seeds": {"0": BELOW_SEED, "1": BELOW_SEED, "2": {**BELOW_SEED, **last_seed}}}
+    text = rs.decision_text(split)
+    assert ("below the constant-answer baseline" in text) is stated, text
+    if stated:
+        assert "below the constant-answer baseline (95% CI -2.77 to -0.87 points)" in text
+
+
 def test_failed_control_is_written_first(rs, tmp_path):
     root = build_fixture(tmp_path, rs, lstm_rate=0.0)
     assert run_main(rs, root) == 2
