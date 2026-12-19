@@ -119,3 +119,9 @@ Dietterich, T. G. (1998). Approximate statistical tests for comparing supervised
 Dror, R., Baumer, G., Shlomov, S., and Reichart, R. (2018). The hitchhiker's guide to testing statistical significance in natural language processing. ACL 2018, 1383-1392 (P18-1128).
 Holm, S. (1979). A simple sequentially rejective multiple test procedure. Scandinavian Journal of Statistics, 6(2), 65-70.
 Lakens, D. (2017). Equivalence tests: a practical primer for t tests, correlations, and meta-analyses. Social Psychological and Personality Science, 8(4), 355-362.
+
+## Deviations
+
+### 2026-12-19: Below-baseline rule (ops7)
+
+The run-2 decision rules above had a case for "above baseline" and a case for a result that does not establish it, the not-distinguishable case ("above baseline on k of 3 seeds", with "within U points" when U > 0), and none for the below direction: for U <= 0 they make no "below baseline" claim. At 7 operations the seed-averaged 95% interval for RoPE minus the constant answer is -2.77 to -0.87 points and McNemar is significant in the below direction on all 3 seeds (`experiments/results/analysis_v2/rope_stats/rope_stats.json`, `run2.primary.splits.ood_ops7.json`). A third rule is therefore added: "below the constant-answer baseline" is stated at an operation count when the whole seed-averaged interval is below 0 and all 3 seeds are significant in that direction (Holm-adjusted McNemar p below 0.05, with fewer items right than the baseline). It replaces the clause that makes no "below baseline" claim only where these conditions hold. The two existing rules are unchanged. This rule was added after the results were seen, so it is not pre-registered.
