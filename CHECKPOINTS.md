@@ -44,6 +44,16 @@ checkpoint dict would close this for future runs.
 - All 12 `results_v2/` rows come from the 12-run seed matrix (`results_v2/matrix_summary.txt`, `scripts/training/run_matrix.sh`), trained on the corrected pipeline (sequence-length hard asserts, padding masks, cosine LR decay, val-accuracy-based checkpoint selection/early stopping) against `datasets_v2/`.
 - Every `.pt` file is gitignored; the binaries are on the Hugging Face Hub, and this table plus each run's `history.json`/`ood_results.json` (committed under `results_v2/`) is the reproducibility record.
 
+## Tuning-control R2 checkpoints
+
+Three Study 1 Transformer checkpoints from cell R2 of the tuning control (RoPE, Adam, learning rate 3e-4, no weight decay; `docs/design/tuning-control.md`), published on the Hub under `tuning_control/R2/` at revision `739cc208d1cb103a58e7e982a226824f2ad605fc`. Their per-run records (`test_results.json`, `ood_results.json`, `history.json`, `environment.json`) are committed in `24f60c78d9fd02615cd047bd334450556c9498c8`. The `.pt` files are not in git. No other tuning-control cell's checkpoints are published.
+
+| Path | Cell | Seed | Selected epoch | Val accuracy | Test accuracy | Training commit | GPU | Environment (torch, numpy, driver) | sha256 | Hub location |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `results_v2/tuning_control/R2/study1/seed0/best_model.pt` | R2 (rope) | 0 | 52 | 20.2% | 19.6% | `a280bfc98b14b65c42a80025f14998095850d260` | NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 1g.24gb | torch 2.8.0+cu128, numpy 2.5.2, driver 595.91.07 | `f97daaff37215d99ac1ff754798fa9f481daaf72f8de597262c5aaccf4f54a30` | [`tuning_control/R2/study1/seed0/best_model.pt`](https://huggingface.co/Ajay0728/Compositional-reasoning-arithmetic/blob/739cc208d1cb103a58e7e982a226824f2ad605fc/tuning_control/R2/study1/seed0/best_model.pt) |
+| `results_v2/tuning_control/R2/study1/seed1/best_model.pt` | R2 (rope) | 1 | 63 | 19.1% | 19.7% | `a280bfc98b14b65c42a80025f14998095850d260` | NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 1g.24gb | torch 2.8.0+cu128, numpy 2.5.2, driver 595.91.07 | `b663078ff8ed4b93d9ca254e26aef2c470366f2bcc8a1be0c9603637ab2d870a` | [`tuning_control/R2/study1/seed1/best_model.pt`](https://huggingface.co/Ajay0728/Compositional-reasoning-arithmetic/blob/739cc208d1cb103a58e7e982a226824f2ad605fc/tuning_control/R2/study1/seed1/best_model.pt) |
+| `results_v2/tuning_control/R2/study1/seed2/best_model.pt` | R2 (rope) | 2 | 42 | 19.3% | 19.5% | `a280bfc98b14b65c42a80025f14998095850d260` | NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 1g.24gb | torch 2.8.0+cu128, numpy 2.5.2, driver 595.91.07 | `9e456a98c0b2629ab6f7c426644548ec0dc95a3a247df99d7050e0452c4d339e` | [`tuning_control/R2/study1/seed2/best_model.pt`](https://huggingface.co/Ajay0728/Compositional-reasoning-arithmetic/blob/739cc208d1cb103a58e7e982a226824f2ad605fc/tuning_control/R2/study1/seed2/best_model.pt) |
+
 ## Positional-encoding sweep checkpoints
 
 Thirteen Study 1 Transformer checkpoints from the positional-encoding sweep, published on the Hub under `pos_sweep/` with their run records and logs. The `.pt` files are not in git.
