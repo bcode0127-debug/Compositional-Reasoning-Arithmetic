@@ -2,7 +2,7 @@ Pre-registration: `docs/design/rope-stats.md` at commit 46725912bdf1873ccac8dd9d
 
 # RoPE stats runs: readings
 
-Written by `scripts/analysis/rope_stats.py` at code commit f4c269dd87fa57e15bcee7485064059c26ab670c. Differences are in points (1 point is 10 of 1,000 items). Intervals are 95% paired item bootstraps (10000 resamples, seed 12345). p is the exact two-sided McNemar test unless the column says binomial.
+Written by `scripts/analysis/rope_stats.py` at code commit f66ffbd5f4425584d5821d62ab893b8927fa82ff. Differences are in points (1 point is 10 of 1,000 items). Intervals are 95% paired item bootstraps (10000 resamples, seed 12345). p is the exact two-sided McNemar test unless the column says binomial.
 
 ## Sources
 
