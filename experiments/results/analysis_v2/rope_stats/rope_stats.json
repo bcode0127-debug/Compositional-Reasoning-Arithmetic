@@ -2236,7 +2236,7 @@
  "provenance": {
   "design": "docs/design/rope-stats.md",
   "prereg_commit": "46725912bdf1873ccac8dd9d9ac101f745eedecb",
-  "code_commit": "f4c269dd87fa57e15bcee7485064059c26ab670c",
+  "code_commit": "f66ffbd5f4425584d5821d62ab893b8927fa82ff",
   "constants": {
    "N_BOOT": 10000,
    "BOOT_SEED": 12345,
