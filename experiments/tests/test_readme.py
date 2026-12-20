@@ -171,3 +171,12 @@ def test_readme_carries_the_claim_lines_word_for_word():
     text = (REPO_ROOT / "README.md").read_text()
     for claim in claims:
         assert claim in text, claim
+
+
+def test_abstract_claim_labels_its_interval_briefly():
+    """The abstract sentence in docs/claims.md says what its interval is over, in the short form."""
+    text = (REPO_ROOT / "docs" / "claims.md").read_text()
+    sentence = next(line for line in text.split("## Abstract sentence")[1].splitlines() if line.startswith("> "))
+    assert "conditional on" not in sentence
+    for part in ("+14.27", "[11.97, 16.60]", "over items", "three fixed seeds"):
+        assert part in sentence, part

@@ -10,6 +10,6 @@ Sources: `results_v2/transformer/study1/seed*/ood_results.json` (sinusoidal), `r
 
 ## Abstract sentence
 
-> Under sinusoidal, learned, ALiBi and RoPE positional encodings alike, the Transformer stays at or below 2.7% exact match in every seed on every Study 1 out-of-distribution split, and the in-distribution gap narrows most under RoPE, where LSTM minus RoPE is +14.27 points (seed-averaged 95% interval [11.97, 16.60], conditional on these three seeds), significant on 3 of 3 seeds.
+> Under sinusoidal, learned, ALiBi and RoPE positional encodings alike, the Transformer stays at or below 2.7% exact match in every seed on every Study 1 out-of-distribution split, and the in-distribution gap narrows most under RoPE, where LSTM minus RoPE is +14.27 points (95% interval over items [11.97, 16.60], three fixed seeds), significant on 3 of 3 seeds.
 
 Sources: `results_v2/transformer/study1/seed*/ood_results.json` (sinusoidal), `results_v2/pos_sweep/{learned,alibi,rope}/study1/seed*/ood_results.json`, `experiments/results/analysis_v2/rope_stats/readings.md` (Run 1).
