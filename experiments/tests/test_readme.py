@@ -161,3 +161,22 @@ def test_readme_results_match_the_result_files():
               max(v for (m, s, k), v in means.items() if m == "transformer" and k != "test")]
     for x in quoted:
         assert f" {x:.1f}%" in abstract, x
+
+
+def test_readme_carries_the_claim_lines_word_for_word():
+    """docs/claims.md holds the two lines the paper copies; README.md must contain both exactly."""
+    lines = (REPO_ROOT / "docs" / "claims.md").read_text().splitlines()
+    claims = [line[2:] for line in lines if line.startswith("> ")]
+    assert len(claims) == 2, claims
+    text = (REPO_ROOT / "README.md").read_text()
+    for claim in claims:
+        assert claim in text, claim
+
+
+def test_abstract_claim_labels_its_interval_briefly():
+    """The abstract sentence in docs/claims.md says what its interval is over, in the short form."""
+    text = (REPO_ROOT / "docs" / "claims.md").read_text()
+    sentence = next(line for line in text.split("## Abstract sentence")[1].splitlines() if line.startswith("> "))
+    assert "conditional on" not in sentence
+    for part in ("+14.27", "[11.97, 16.60]", "over items", "three fixed seeds"):
+        assert part in sentence, part
