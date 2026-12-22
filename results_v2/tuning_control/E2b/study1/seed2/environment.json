@@ -1,0 +1,17 @@
+{
+  "python": "3.12.3",
+  "torch": "2.8.0+cu128",
+  "numpy": "2.5.2",
+  "cuda": "12.8",
+  "cudnn": 91002,
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 1g.24gb",
+  "device": "cuda",
+  "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.39",
+  "driver_version": "595.91.07",
+  "pod_image": "RunPod PyTorch template 1.5.0-2.8.0 (PyTorch 2.8.0, CUDA 12.8.1, Ubuntu 24.04)",
+  "git_commit": "a280bfc98b14b65c42a80025f14998095850d260",
+  "started_at_utc": "2026-11-01T21:03:14.362334+00:00",
+  "learning_rate": 0.001,
+  "weight_decay": 0.0,
+  "optimizer": "Adam"
+}
