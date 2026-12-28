@@ -1,0 +1,4 @@
+160ad6aac759d2d1d02b032b5a6f76d68c8e880fae9c8e00edec8b4ee50d4f0d  datasets_c1/25k/study1/train.json
+bc9954e467d04691ca014bcba0c31c665301916164c1c36b61888b0b9811c974  datasets_c1/80k/study1/train.json
+e07f3c6547cd6a027046fce36b6f74c2fc3f85f091a2431321ca76eb4bdef5b1  scripts/datagen/build_curve_data.py
+8k training file and all evaluation files: datasets_v2/ (see datasets_v2/CHECKSUMS.txt); built by C1-D1 on Dec 28 2026, Python 3.12.3, generator at b412e83.
