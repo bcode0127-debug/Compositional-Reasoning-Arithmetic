@@ -7,7 +7,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[2]
 ROOT_ALLOWED = {
     ".github", ".gitignore", "CHECKPOINTS.md", "CITATION.cff", "LICENSE", "README.md", "requirements.txt", "train_v2.py",
-    "data", "datasets_v2", "docs", "experiments", "legacy", "models", "results_v2", "scripts", "utils",
+    "data", "datasets_v2", "datasets_c1", "docs", "experiments", "legacy", "models", "results_v2", "scripts", "utils",
 }
 
 
