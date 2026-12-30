@@ -3,7 +3,7 @@
 # Sequential, resumable - safe to kill and relaunch at any point.
 set -uo pipefail  # deliberately NOT -e: one run's failure must not abort the matrix
 
-REPO_DIR="/Users/zsy/Desktop/Compositional-Reasoning-Arithmetic"
+REPO_DIR="${REPO_DIR:-$(cd "$(dirname "$0")/../.." && pwd)}"
 PYTHON="${PYTHON:-python3}"
 BACKUP_DIR="$HOME/Desktop/matrix_backup"
 MATRIX_LOG="$REPO_DIR/logs/matrix.log"

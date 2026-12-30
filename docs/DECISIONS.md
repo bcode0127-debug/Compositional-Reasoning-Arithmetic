@@ -10,10 +10,10 @@ Decision. Move every pre-v2 file under `legacy/`, keeping its original path afte
 
 Consequences. Paths written inside legacy files now point at their old locations, which `legacy/README.md` states. No committed result file is edited, so every path recorded in a current result stays true. `scripts/training/run_matrix.sh` stays unchanged as the record of how the 12 checkpoints were trained, so it still writes `matrix_summary.txt` at the repository root; the committed copy lives at `results_v2/matrix_summary.txt`.
 
-## 2026-12-30: Portable interpreter default in run_matrix.sh
+## 2026-12-30: Portable path defaults in run_matrix.sh
 
-Context. `scripts/training/run_matrix.sh` is the record of the training runs, which used it at commit 9365283. Its line 7 set PYTHON to an interpreter path that existed on one machine only.
+Context. `scripts/training/run_matrix.sh` is the record of the training runs, which used it at commit 9365283. Its lines 6 and 7 set REPO_DIR and PYTHON to paths that existed on one machine only.
 
-Decision. Line 7 now reads `PYTHON="${PYTHON:-python3}"`, so the script uses $PYTHON if it is set and python3 on PATH otherwise. The change was made after the runs. No other line of the script changed.
+Decision. Line 6 now reads `REPO_DIR="${REPO_DIR:-$(cd "$(dirname "$0")/../.." && pwd)}"`, so the script uses $REPO_DIR if it is set and the repository that holds it otherwise. Line 7 now reads `PYTHON="${PYTHON:-python3}"`, so it uses $PYTHON if it is set and python3 on PATH otherwise. Both changes were made after the runs. No other line of the script changed.
 
-Consequences. Rerunning the script needs python3 on PATH or PYTHON set to the environment used for the runs. `experiments/tests/test_pos_encoding_sweep.py` checks every line except line 7 against commit 9365283, and checks that line 7 is the new default.
+Consequences. Rerunning the script needs python3 on PATH or PYTHON set to the environment used for the runs. `experiments/tests/test_pos_encoding_sweep.py` checks every line except lines 6 and 7 against commit 9365283, and checks that both lines hold the new defaults.
