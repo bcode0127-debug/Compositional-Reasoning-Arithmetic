@@ -440,7 +440,7 @@ def readings_markdown(doc):
             split = data["splits"][s]
             out.append(f"- {label}, ops {split['decision']['ops']}: {decision_text(split)}")
         out += ["", "U in a \"within\" sentence is rounded up to two decimals, since it is an upper bound.", "",
-                "The referee's one-sided binomial, reported beside the primary test and not part of any claim, rejects "
+                "The one-sided binomial test, reported beside the primary test and not part of any claim, rejects "
                 "after Holm on: "
                 + ", ".join(f"{binomial_count(data['splits'][s])} of 3 seeds at ops "
                             f"{data['splits'][s]['decision']['ops']}" for s in OOD) + ".",
