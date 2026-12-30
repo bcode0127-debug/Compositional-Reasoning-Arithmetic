@@ -75,7 +75,7 @@ Seed k is paired with seed k. `test.json` is primary; ops4 to ops7 are secondary
 ### Run 2: RoPE minus the constant answer, ops4 to ops7
 
 - Primary: per seed and split, exact McNemar of the RoPE vector against the baseline vector on the same 1,000 items, with the paired interval.
-- Referee's specification, reported beside it: per seed and split, the exact one-sided binomial tail P(X >= k) of the RoPE correct count k against a fixed p0, the baseline's accuracy on that split (0.012, 0.016, 0.014, 0.022 for ops4 to ops7). It treats p0 as known and ignores the pairing.
+- Secondary specification, reported beside it: per seed and split, the exact one-sided binomial tail P(X >= k) of the RoPE correct count k against a fixed p0, the baseline's accuracy on that split (0.012, 0.016, 0.014, 0.022 for ops4 to ops7). It treats p0 as known and ignores the pairing.
 - Seed-averaged item-bootstrap interval on RoPE minus baseline, per split.
 - Holm across ops4 to ops7 within each seed, separately for each of the two tests.
 

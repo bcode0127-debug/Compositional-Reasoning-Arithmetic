@@ -409,9 +409,20 @@ def test_runner_flags_match_run_matrix():
     # output roots: the paper's path for sinusoidal, results_v2/pos_sweep/<arm>/ otherwise
     assert str(train_v2.results_dir_for("transformer", "study1", 0, "sinusoidal")) == "results_v2/transformer/study1/seed0"
     assert str(train_v2.results_dir_for("transformer", "study1", 2, "rope")) == "results_v2/pos_sweep/rope/study1/seed2"
-    # run_matrix.sh stays the untouched record of the paper's runs
-    assert subprocess.run(["git", "-C", str(REPO_ROOT), "diff", "--quiet", "9365283", "--",
-                           "scripts/training/run_matrix.sh"]).returncode == 0
+    # run_matrix.sh is the record of the paper's runs (commit 9365283). Lines 6 and 7,
+    # the repo and interpreter defaults, were made portable after the runs (docs/DECISIONS.md, 2026-12-30).
+    repo = Path(__file__).resolve().parents[2]
+    recorded = subprocess.run(
+        ["git", "show", "9365283:scripts/training/run_matrix.sh"],
+        cwd=repo, capture_output=True, text=True, check=True,
+    ).stdout.splitlines()
+    current = (repo / "scripts" / "training" / "run_matrix.sh").read_text().splitlines()
+    assert len(current) == len(recorded)
+    assert [l for i, l in enumerate(current) if i not in (5, 6)] == [l for i, l in enumerate(recorded) if i not in (5, 6)]
+    assert recorded[5].startswith('REPO_DIR="')
+    assert recorded[6].startswith('PYTHON="')
+    assert current[5] == 'REPO_DIR="${REPO_DIR:-$(cd "$(dirname "$0")/../.." && pwd)}"'
+    assert current[6] == 'PYTHON="${PYTHON:-python3}"'
 
 
 # ---------------------------------------------------------------------------
