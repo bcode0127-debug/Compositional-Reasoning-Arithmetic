@@ -1,4 +1,6 @@
+import json
 import math
+import os
 import torch
 import torch.nn as nn
 from torch.utils.data import DataLoader
@@ -81,10 +83,11 @@ def build_optimizer(model, learning_rate, weight_decay=0.0):
     return torch.optim.AdamW(model.parameters(), lr=learning_rate, weight_decay=weight_decay)
 
 
-def train_epoch(model, dataloader, optimizer, criterion, device, pad_idx=0, scheduler=None):
-    # Train for one epoch - return loss only
+def train_epoch(model, dataloader, optimizer, criterion, device, pad_idx=0, scheduler=None, max_batches=None):
+    # Train for one epoch, or for its first max_batches batches - return mean loss and optimizer steps taken
     model.train()
     total_loss = 0.0
+    steps = 0
 
     for enc_input, dec_input, dec_target in dataloader:
         enc_input = enc_input.to(device)
@@ -102,8 +105,11 @@ def train_epoch(model, dataloader, optimizer, criterion, device, pad_idx=0, sche
             scheduler.step()
 
         total_loss += loss.item()
+        steps += 1
+        if steps == max_batches:
+            break
 
-    return total_loss / len(dataloader)
+    return total_loss / steps, steps
 
 
 def train_model(
@@ -124,6 +130,8 @@ def train_model(
     generator_commit: Optional[str] = None,
     extra_checkpoint_metadata: Optional[dict] = None,
     weight_decay: float = 0.0,
+    horizon_steps: Optional[int] = None,
+    max_steps: Optional[int] = None,
 ) -> Dict[str, list]:
     """
     Checkpoint selection AND early stopping both now watch VAL_ACCURACY
@@ -139,6 +147,10 @@ def train_model(
     original no-decay behavior) or "cosine" (cosine-decay from target lr
     down to `min_lr` over the remaining steps after warmup, computed as
     num_epochs * steps_per_epoch).
+    horizon_steps: length of that schedule in optimizer steps, in place of
+    num_epochs * steps_per_epoch.
+    max_steps: stop after this many optimizer steps, with one evaluation at
+    that step. Setting either one also writes fixed_steps.json next to save_path.
     """
 
     model = model.to(device)
@@ -147,6 +159,18 @@ def train_model(
 
     steps_per_epoch = len(train_loader)
     total_steps = num_epochs * steps_per_epoch
+    for name, value in (("horizon_steps", horizon_steps), ("max_steps", max_steps)):
+        if value is not None and (type(value) is not int or value <= 0):
+            raise ValueError(f"{name} must be a positive integer, got {value!r}")
+    if horizon_steps is not None and horizon_steps < warmup_steps:
+        raise ValueError(f"horizon_steps ({horizon_steps}) is below warmup_steps ({warmup_steps})")
+    if max_steps is not None and horizon_steps is not None and max_steps > horizon_steps:
+        raise ValueError(f"max_steps ({max_steps}) is above horizon_steps ({horizon_steps})")
+    if max_steps is not None and max_steps > total_steps:
+        raise ValueError(f"max_steps ({max_steps}) is above num_epochs x steps_per_epoch ({total_steps})")
+    if horizon_steps is not None:
+        total_steps = horizon_steps
+    fixed_steps = horizon_steps is not None or max_steps is not None
     min_lr_ratio = (min_lr / learning_rate) if learning_rate > 0 else 0.0
     scheduler = None
     if warmup_steps > 0 or scheduler_type == "cosine":
@@ -163,6 +187,8 @@ def train_model(
     best_val_loss = float('inf')
     best_val_accuracy = float('-inf')
     epochs_without_improvement = 0
+    step = 0
+    eval_steps = []
 
     print("="*80)
     print("TRAINING MODEL")
@@ -173,6 +199,9 @@ def train_model(
     print(f"Learning rate: {learning_rate} (warmup_steps={warmup_steps}, scheduler={scheduler_type}, "
           f"min_lr={min_lr if scheduler_type == 'cosine' else 'n/a'}, total_steps={total_steps})")
     print(f"Epochs: {num_epochs}")
+    if fixed_steps:
+        print(f"horizon_steps={horizon_steps}")
+        print(f"max_steps={max_steps}")
     print(f"Early stopping patience: {early_stopping_patience} (monitors val_accuracy)")
     print(f"Checkpoint selection: best val_accuracy")
     print("-"*80)
@@ -181,9 +210,12 @@ def train_model(
         start_time = time.time()
 
         # Train one epoch
-        train_loss = train_epoch(
-            model, train_loader, optimizer, criterion, device, pad_idx, scheduler=scheduler
+        train_loss, steps_taken = train_epoch(
+            model, train_loader, optimizer, criterion, device, pad_idx, scheduler=scheduler,
+            max_batches=None if max_steps is None else max_steps - step
         )
+        step += steps_taken
+        eval_steps.append(step)
         current_lr = optimizer.param_groups[0]['lr']
 
         # Evaluate on validation set
@@ -233,6 +265,24 @@ def train_model(
         if epochs_without_improvement >= early_stopping_patience:
             print(f"\nEarly stopping triggered after {epoch+1} epochs")
             break
+        if max_steps is not None and step >= max_steps:
+            break
+
+    if fixed_steps:
+        print(f"stopped at step {step}")
+        if save_path:
+            best_eval_index = val_accuracies.index(best_val_accuracy)
+            with open(os.path.join(os.path.dirname(save_path), "fixed_steps.json"), 'w') as f:
+                json.dump({
+                    "horizon_steps": horizon_steps,
+                    "max_steps": max_steps,
+                    "steps_per_epoch": steps_per_epoch,
+                    "total_steps": total_steps,
+                    "stop_step": step,
+                    "eval_steps": eval_steps,
+                    "best_eval_index": best_eval_index,
+                    "best_step": eval_steps[best_eval_index],
+                }, f, indent=2)
 
     print("="*80)
     print(f"TRAINING COMPLETE!")

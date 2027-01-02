@@ -179,6 +179,12 @@ def build_parser():
                         help="peak learning rate; default is TRAINING_CONFIG_V2['learning_rate'][model]")
     parser.add_argument('--weight-decay', type=float, default=0.0,
                         help="0 (default) trains with plain Adam; > 0 switches to AdamW with this decay")
+    parser.add_argument('--horizon-steps', type=int, default=None,
+                        help="Length of the cosine learning-rate schedule in optimizer steps. "
+                             "Default: epochs x steps per epoch.")
+    parser.add_argument('--max-steps', type=int, default=None,
+                        help="Stop training after this many optimizer steps and evaluate once at that step. "
+                             "Default: no step limit.")
     return parser
 
 
@@ -269,6 +275,8 @@ def main():
             dataset_version=DATASET_VERSION,
             generator_commit=generator_commit,
             extra_checkpoint_metadata=extra,
+            horizon_steps=args.horizon_steps,
+            max_steps=args.max_steps,
         )
         return model, history
 
